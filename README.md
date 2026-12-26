@@ -6,7 +6,7 @@ Tell most chatbots about an old injury and you will be telling them again next w
 
 It runs entirely on Cloudflare Workers and was built for the Cloudflare AI Agent Challenge.
 
-## <img src=".github/assets/people.svg" width="22" align="top" alt=""> Two agents, one conversation
+## <img src=".github/assets/people.svg" width="22" align="center" alt=""> Two agents, one conversation
 
 **The coach** is who you talk to. It streams its replies word by word, keeps up to 30 facts about you, works out calories and BMI, and looks things up in a small library of fitness articles before it answers.
 
@@ -14,7 +14,7 @@ It runs entirely on Cloudflare Workers and was built for the Cloudflare AI Agent
 
 When something sounds risky, such as an extreme diet or a warning sign in what you describe, the coach can flag it for a person. Those cases wait in an admin page where a trainer approves, rejects or rewrites the advice.
 
-## <img src=".github/assets/how.svg" width="22" align="top" alt=""> How it fits together
+## <img src=".github/assets/how.svg" width="22" align="center" alt=""> How it fits together
 
 ```mermaid
 flowchart LR
@@ -37,7 +37,7 @@ A few details that took some care:
 - **Fast typing doesn't break it.** Messages are answered one at a time, in order, so two replies can't overwrite each other's memory.
 - **Keys stay on the server.** The browser never sees the Gemini, weather or exercise keys.
 
-## <img src=".github/assets/start.svg" width="22" align="top" alt=""> Run it
+## <img src=".github/assets/start.svg" width="22" align="center" alt=""> Run it
 
 You need Node 18 or newer, a free Cloudflare account and a free Gemini key.
 
@@ -62,7 +62,7 @@ You also need to create a database and a search index in your Cloudflare account
 | `RAPIDAPI_KEY` | for exercise search | ExerciseDB |
 | `CF_ACCOUNT_ID`, `AI_GATEWAY_NAME` | no | Logging model calls through AI Gateway |
 
-## <img src=".github/assets/api.svg" width="22" align="top" alt=""> The API
+## <img src=".github/assets/api.svg" width="22" align="center" alt=""> The API
 
 | Route | What it does |
 |---|---|
@@ -75,11 +75,11 @@ You also need to create a database and a search index in your Cloudflare account
 
 The admin routes need the `ADMIN_SECRET` as a bearer token.
 
-## <img src=".github/assets/data.svg" width="22" align="top" alt=""> What is stored
+## <img src=".github/assets/data.svg" width="22" align="center" alt=""> What is stored
 
 D1 holds profiles, sessions, the full message history, flagged advice, the articles and an activity log. The coach itself keeps your saved facts and the last 20 turns close by, so it doesn't have to load the whole history to answer.
 
-## <img src=".github/assets/limits.svg" width="22" align="top" alt=""> Before you put it online
+## <img src=".github/assets/limits.svg" width="22" align="center" alt=""> Before you put it online
 
 - **There is no sign-in for users.** Profiles are looked up by email, which is fine for a demo and not for the public. Add authentication first.
 - It is a coach, not a doctor. The review page helps, but it only sees what the model decides to flag.
