@@ -1,4 +1,4 @@
-# FitMind — Complete Setup Guide
+# Setting up FitMind
 
 This guide takes you from a fresh clone to a fully working local dev environment and a live production deployment on Cloudflare. Follow every step in order.
 
@@ -55,8 +55,8 @@ wrangler whoami
 ## 2. Clone & Install Dependencies
 
 ```bash
-git clone https://github.com/your-username/fitness-coach.git
-cd fitness-coach
+git clone https://github.com/maazxo1/FitMind-Agent.git
+cd FitMind-Agent
 ```
 
 Install backend dependencies:
@@ -134,7 +134,7 @@ wrangler d1 create fitness-coach-db
 Wrangler will print output like:
 
 ```
-✅ Successfully created DB 'fitness-coach-db'
+Successfully created DB 'fitness-coach-db'
 
 [[d1_databases]]
 binding = "fitness_coach_db"
@@ -168,7 +168,7 @@ Used for Retrieval-Augmented Generation (RAG) — the AI searches this when answ
 wrangler vectorize create fitness-knowledge --dimensions=768 --metric=cosine
 ```
 
-> ⚠️ The `--dimensions=768` must match the embedding model (`@cf/baai/bge-base-en-v1.5`). Do not change this value.
+> **Important:** the `--dimensions=768` must match the embedding model (`@cf/baai/bge-base-en-v1.5`). Do not change this value.
 
 ---
 
@@ -298,7 +298,7 @@ What it does internally:
 After a successful deploy, Wrangler prints your Worker URL:
 
 ```
-✅ Deployed fitness-coach to https://fitness-coach.your-subdomain.workers.dev
+Deployed fitness-coach to https://fitness-coach.your-subdomain.workers.dev
 ```
 
 ---
